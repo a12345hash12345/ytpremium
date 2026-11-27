@@ -1,0 +1,32 @@
+name: Build Custom APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Inject API Keys
+        run: |
+          echo "API_KEYS=${{ secrets.YT_API_KEY }}" >> local.properties
+          echo "EXTRA_KEYS=${{ secrets.YT_API_KEY }}" >> local.properties
+
+      - name: Build Debug APK
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: custom-dopamine-apk
+          path: app/build/outputs/apk/debug/*.apk

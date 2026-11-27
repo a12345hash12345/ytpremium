@@ -10,7 +10,7 @@ android {
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.google.android.piyush.dopamine"
+        applicationId = "kodo.yt.premium"
         minSdk = 24
         targetSdk = 34
         versionCode = 1
